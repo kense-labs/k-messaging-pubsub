@@ -24,5 +24,12 @@ fn main() {
     var t0 = messaging_pubsub::new_topic(0, 64);
     let r0 = messaging_pubsub::publish(t0, "audit.log", 8);
     assert(r0.ok && r0.fanout == 0 && r0.seq == 1);
+    // diagnostic coverage
+    assert(messaging_pubsub::pubsub_diagnostic(0) == "ok");
+    assert(messaging_pubsub::pubsub_diagnostic(1) == "invalid_topic_name");
+    assert(messaging_pubsub::pubsub_diagnostic(2) == "topic_closed_cannot_publish");
+    assert(messaging_pubsub::pubsub_diagnostic(3) == "payload_exceeds_topic_limit");
+    assert(messaging_pubsub::pubsub_diagnostic(99) == "unknown_pubsub_error");
+    assert(messaging_pubsub::pubsub_diagnostic(-1) == "unknown_pubsub_error");
     print("E2E OK");
 }
