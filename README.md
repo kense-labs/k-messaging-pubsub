@@ -1,6 +1,6 @@
 # k-messaging-pubsub
 
-K0571 · 发布订阅接口 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0571 · 发布订阅接口 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 发布订阅主题投递回执引擎：校验主题名与关闭状态、消息体积上限、分配单调序列号并计算扇出投递数。
 
@@ -11,7 +11,7 @@ K0571 · 发布订阅接口 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import messaging_pubsub;`：
 
 ```sh
-k add kense-labs/k-messaging-pubsub --version "^0.1.0"
+k add kense-labs/k-messaging-pubsub --version "^0.1.1"
 k lock
 k audit
 ```
