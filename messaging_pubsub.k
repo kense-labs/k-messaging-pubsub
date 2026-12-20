@@ -1,6 +1,6 @@
 namespace messaging_pubsub;
 import std;
-import .internal.core;
+import .internal.messaging_pubsub_core;
 
 struct PubSubTopic {
     subscribers: i64  = 0,
@@ -31,7 +31,7 @@ fn pubsub_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn publish(topic: PubSubTopic&, topic_name: const u8[:], payload_len: i64) -> PublishReceipt {
-    if !core::valid_topic(topic_name) {
+    if !messaging_pubsub_core::valid_topic(topic_name) {
         return PublishReceipt { ok: false, rc: 1, .. };
     }
     if topic.closed {

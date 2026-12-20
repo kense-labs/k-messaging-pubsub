@@ -1,4 +1,4 @@
-namespace core;
+namespace messaging_pubsub_core;
 import std;
 
 fn valid_topic(name: const u8[:]) -> bool {
