@@ -1,0 +1,8 @@
+{
+  "scope": "发布订阅主题投递回执引擎：校验主题名与关闭状态、消息体积上限、分配单调序列号并计算扇出投递数。",
+  "domain": "主题开关状态、订阅者数、消息体字节上限与非法主题名组合。",
+  "mutant": [
+    "payload_len > topic.max_payload",
+    "payload_len >= topic.max_payload"
+  ]
+}
