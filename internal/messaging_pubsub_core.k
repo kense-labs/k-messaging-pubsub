@@ -1,7 +1,7 @@
 namespace messaging_pubsub_core;
 import std;
 
-fn valid_topic(name: const u8[:]) -> bool {
+inline fn valid_topic(name: const u8[:]) -> bool {
     if name.len == 0 || name.len > 64 { return false; }
     for i in name.len {
         let c = name[i];

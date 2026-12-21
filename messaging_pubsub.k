@@ -16,13 +16,13 @@ struct PublishReceipt {
     fanout: i64  = 0,
 }
 
-fn new_topic(subscribers: i64, max_payload: i64) -> PubSubTopic {
+inline fn new_topic(subscribers: i64, max_payload: i64) -> PubSubTopic {
     var s = if subscribers < 0 { 0 } else { subscribers };
     var mp = if max_payload < 1 { 1 } else { max_payload };
     return PubSubTopic { subscribers: s, max_payload: mp, next_seq: 1, closed: false };
 }
 
-fn pubsub_diagnostic(rc: i64) -> const u8[:] {
+inline fn pubsub_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_topic_name"; }
     if rc == 2 { return "topic_closed_cannot_publish"; }
@@ -30,7 +30,7 @@ fn pubsub_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_pubsub_error";
 }
 
-fn publish(topic: PubSubTopic&, topic_name: const u8[:], payload_len: i64) -> PublishReceipt {
+inline fn publish(topic: PubSubTopic&, topic_name: const u8[:], payload_len: i64) -> PublishReceipt {
     if !messaging_pubsub_core::valid_topic(topic_name) {
         return PublishReceipt { ok: false, rc: 1, .. };
     }
